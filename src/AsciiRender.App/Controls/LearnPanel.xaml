@@ -1,0 +1,126 @@
+<UserControl x:Class="AsciiRender.App.Controls.LearnPanel"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d"
+             d:DesignWidth="260">
+    <UserControl.Resources>
+        <Style x:Key="LearnExpanderHeaderStyle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="13" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Foreground" Value="{DynamicResource AccentBrush}" />
+        </Style>
+    </UserControl.Resources>
+
+    <Border Background="{DynamicResource SurfaceBrush}"
+            BorderBrush="{DynamicResource BorderBrush}"
+            BorderThickness="1,0,0,0"
+            Padding="16,12">
+        <ScrollViewer VerticalScrollBarVisibility="Auto"
+                      HorizontalScrollBarVisibility="Disabled">
+            <StackPanel>
+                <!-- Header -->
+                <TextBlock Text="How It Works"
+                           Style="{DynamicResource PanelHeaderStyle}" />
+
+                <TextBlock Text="Learn how images become ASCII art, step by step."
+                           Style="{DynamicResource LearnBodyStyle}"
+                           Margin="0,0,0,16" />
+
+                <!-- Section 1: Character Cells -->
+                <Expander IsExpanded="True">
+                    <Expander.Header>
+                        <TextBlock Text="1. What is a Character Cell?"
+                                   Style="{StaticResource LearnExpanderHeaderStyle}" />
+                    </Expander.Header>
+                    <StackPanel Margin="4,8,0,0">
+                        <TextBlock Style="{DynamicResource LearnBodyStyle}"
+                                   Text="ASCII art is built on a grid of monospaced characters, where every character occupies the same width and height. Each position in this grid is called a 'cell.'" />
+                        <TextBlock Style="{DynamicResource LearnBodyStyle}"
+                                   Text="Because characters in a monospace font (like Consolas) are taller than they are wide, the renderer applies an aspect ratio correction so the output looks proportional to the original image." />
+                    </StackPanel>
+                </Expander>
+
+                <!-- Section 2: Resizing -->
+                <Expander IsExpanded="True">
+                    <Expander.Header>
+                        <TextBlock Text="2. Resizing to Fit"
+                                   Style="{StaticResource LearnExpanderHeaderStyle}" />
+                    </Expander.Header>
+                    <StackPanel Margin="4,8,0,0">
+                        <TextBlock Style="{DynamicResource LearnBodyStyle}"
+                                   Text="The 'Output Columns' slider controls how many characters wide the output will be. The image is divided into a grid of rectangular blocks, each block mapping to one character cell." />
+                        <TextBlock Style="{DynamicResource LearnBodyStyle}"
+                                   Text="More columns means more detail but requires a wider display. The number of rows is calculated automatically from the image aspect ratio and the character aspect correction factor." />
+                    </StackPanel>
+                </Expander>
+
+                <!-- Section 3: Measuring Brightness -->
+                <Expander IsExpanded="True">
+                    <Expander.Header>
+                        <TextBlock Text="3. Measuring Brightness"
+                                   Style="{StaticResource LearnExpanderHeaderStyle}" />
+                    </Expander.Header>
+                    <StackPanel Margin="4,8,0,0">
+                        <TextBlock Style="{DynamicResource LearnBodyStyle}"
+                                   Text="For each cell, the renderer samples all the pixels in the corresponding image block and computes their average luminance using the formula: L = 0.299R + 0.587G + 0.114B." />
+                        <TextBlock Style="{DynamicResource LearnBodyStyle}"
+                                   Text="This formula models how the human eye perceives brightness -- green contributes the most, followed by red, then blue. The result is a value from 0 (black) to 1 (white)." />
+                    </StackPanel>
+                </Expander>
+
+                <!-- Section 4: The Character Ramp -->
+                <Expander IsExpanded="True">
+                    <Expander.Header>
+                        <TextBlock Text="4. The Character Ramp"
+                                   Style="{StaticResource LearnExpanderHeaderStyle}" />
+                    </Expander.Header>
+                    <StackPanel Margin="4,8,0,0">
+                        <TextBlock Style="{DynamicResource LearnBodyStyle}"
+                                   Text="A character ramp is a string of characters arranged from darkest to brightest. For example, the Standard ramp is: ' .:-=+*#%@'. A space represents the darkest value and '@' the brightest." />
+                        <TextBlock Style="{DynamicResource LearnBodyStyle}"
+                                   Text="Each cell's brightness value is mapped to an index in the ramp. More characters in the ramp means finer brightness gradations. Use 'Invert' to swap dark and light when your background is dark." />
+                        <Border Background="{DynamicResource SurfaceLightBrush}"
+                                CornerRadius="4"
+                                Padding="10,8"
+                                Margin="0,8,0,0">
+                            <StackPanel>
+                                <TextBlock Text="Standard:  ' .:-=+*#%@'"
+                                           FontFamily="{DynamicResource MonospaceFont}"
+                                           FontSize="12"
+                                           Foreground="{DynamicResource TextBrush}" />
+                                <TextBlock Text="Simple:    ' .oO@'"
+                                           FontFamily="{DynamicResource MonospaceFont}"
+                                           FontSize="12"
+                                           Foreground="{DynamicResource TextBrush}"
+                                           Margin="0,2,0,0" />
+                                <TextBlock Text="Detailed:  70 characters"
+                                           FontFamily="{DynamicResource MonospaceFont}"
+                                           FontSize="12"
+                                           Foreground="{DynamicResource TextSecondaryBrush}"
+                                           Margin="0,2,0,0" />
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </Expander>
+
+                <!-- Tip section -->
+                <Border Background="{DynamicResource SurfaceLightBrush}"
+                        CornerRadius="4"
+                        Padding="12,10"
+                        Margin="0,12,0,0">
+                    <StackPanel>
+                        <TextBlock Text="Tip"
+                                   FontWeight="SemiBold"
+                                   FontSize="12"
+                                   Foreground="{DynamicResource AccentBrush}"
+                                   Margin="0,0,0,4" />
+                        <TextBlock Style="{DynamicResource LearnBodyStyle}"
+                                   Text="Hover over the ASCII output to inspect individual cells and see their brightness values and character mappings in the status bar." />
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+    </Border>
+</UserControl>
